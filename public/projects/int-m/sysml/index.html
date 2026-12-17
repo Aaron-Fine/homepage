@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="How Mandelbrot Interiority uses a textual SysML v2 model to keep its requirements, architecture and verification in step with the code."
+    >
+    <meta name="theme-color" content="#274f43">
+    <title>The SysML model · Mandelbrot Interiority · Our Fine Family</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <script src="/theme.js?v=20260724-2"></script>
+    <link rel="stylesheet" href="/styles.css?v=20260724-2">
+  </head>
+  <body>
+    <header class="site-shell site-header">
+      <a class="brand" href="/" aria-label="Our Fine Family home">
+        <span class="brand-mark" aria-hidden="true">OF</span>
+        <span>Our Fine Family</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/aaron/">Aaron</a>
+        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/writing/">Writing</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="site-shell">
+      <!-- Initial draft (2026-12-17) written from the int-M repository for Aaron to edit before publishing. -->
+      <section class="page-intro">
+        <p class="eyebrow">int-M · The SysML model</p>
+        <h1>Requirements that live next to the code</h1>
+        <p class="lede">
+          int-M keeps a textual SysML v2 model in its repository. It states what the application must do, which part of the architecture does it, and which test shows it, in a form that is reviewed in Git like everything else.
+        </p>
+        <div class="button-row">
+          <a class="button" href="/projects/int-m/">Back to Mandelbrot Interiority</a>
+          <a class="button secondary" href="https://github.com/Aaron-Fine/int-M-">View the source on GitHub</a>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <article class="prose">
+          <h2>Why a model</h2>
+          <p>
+            A project that makes careful claims about mathematics needs the same
+            care about what the software promises. The model, about 800 lines in
+            one file, targets the May 2026 release of OMG SysML v2. Keeping it
+            as text means a requirement change shows up in a pull request beside
+            the code and documents it affects.
+          </p>
+
+          <h2>What it holds</h2>
+          <ul class="feature-list">
+            <li>
+              <strong>System context</strong>
+              The user, the browser, the hosting, and the development
+              environment.
+            </li>
+            <li>
+              <strong>Architecture</strong>
+              The main-thread interface, the rendering worker and its numerical
+              services, the component catalog, and the offline toolchain that
+              generates data and evidence.
+            </li>
+            <li>
+              <strong>Requirements</strong>
+              29 requirements, 21 for the user experience and 8 for
+              performance, one of them retired, each with a stable identifier such as
+              MI-UX-020 or MI-PERF-004.
+            </li>
+            <li>
+              <strong>Satisfaction and verification</strong>
+              Links from each requirement to the part that satisfies it, and 11
+              verification definitions whose objectives name the requirements
+              they check.
+            </li>
+          </ul>
+
+          <h2>One requirement carries the project</h2>
+          <p>
+            MI-PERF-004, Common Acceptance, says that no checkpoint, catalog,
+            algebraic, Newton, SIMD or subdivision path may report an attracting
+            cycle without the common acceptance procedure, and that exhausted or
+            ambiguous work stays unresolved. It is the rule behind
+            <a href="/projects/int-m/mathematics/">the mathematics</a> and the
+            limit on <a href="/projects/int-m/performance/">the performance
+            work</a>: a faster path is allowed only if it still goes through the
+            verifier.
+          </p>
+
+          <h2>A boundary drawn in the model</h2>
+          <p>
+            The model fixes the line between computing and coloring. The orbit
+            engine writes semantic results to a tile store, a palette mapper
+            turns them into a colored frame, and only that frame crosses to the
+            main thread. Changing the view or palette recolors stored results
+            instead of recomputing them, and the same boundary allows the image
+            to be split into smaller tiles later without changing the contract.
+          </p>
+
+          <h2>Keeping it honest</h2>
+          <p>
+            Before a requirement baseline is merged, the project checks that
+            every requirement has a stable identifier, that every active
+            requirement is covered by a verification objective, that each
+            retired requirement names its replacement, and that the model
+            parses with a tool pinned to the recorded language release. A
+            retired requirement such as MI-UX-014 stays in the model, marked
+            as overtaken by events and pointing to MI-UX-017.
+          </p>
+          <p>
+            The model's own notes add that parsing is not the same as a good
+            requirement: whether a requirement is useful, testable and
+            correctly allocated stays an engineering review decision. The
+            second phase could close only after its record showed that the
+            mathematics, requirements, decision records, code, generator,
+            evidence and SysML views agreed.
+          </p>
+        </article>
+
+        <aside class="sidebar">
+          <h2>Related</h2>
+          <ul>
+            <li><a href="/projects/int-m/">Project overview</a></li>
+            <li><a href="/projects/int-m/mathematics/">The mathematics</a></li>
+            <li><a href="/projects/int-m/performance/">The performance work</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-shell footer-inner">
+        <p>A project by Aaron Fine.</p>
+        <div class="footer-links">
+          <a href="/projects/">Projects</a>
+          <a href="https://github.com/Aaron-Fine/int-M-">Repository</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

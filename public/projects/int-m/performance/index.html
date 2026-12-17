@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="How Mandelbrot Interiority's second phase made its hardest views several times faster without changing any answer the program gives."
+    >
+    <meta name="theme-color" content="#274f43">
+    <title>The performance work · Mandelbrot Interiority · Our Fine Family</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <script src="/theme.js?v=20260724-2"></script>
+    <link rel="stylesheet" href="/styles.css?v=20260724-2">
+  </head>
+  <body>
+    <header class="site-shell site-header">
+      <a class="brand" href="/" aria-label="Our Fine Family home">
+        <span class="brand-mark" aria-hidden="true">OF</span>
+        <span>Our Fine Family</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/aaron/">Aaron</a>
+        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/writing/">Writing</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="site-shell">
+      <!-- Initial draft (2026-12-17) written from the int-M repository for Aaron to edit before publishing. -->
+      <section class="page-intro">
+        <p class="eyebrow">int-M · The performance work</p>
+        <h1>Faster without changing the answers</h1>
+        <p class="lede">
+          int-M's second phase made the hardest views 4 to 11 times faster in Chrome and 11 to 24 times faster in Firefox. The rule throughout was that a speedup counts only if every pixel's answer stays the same, or changes for a reason that has been checked.
+        </p>
+        <div class="button-row">
+          <a class="button" href="/projects/int-m/">Back to Mandelbrot Interiority</a>
+          <a class="button secondary" href="https://github.com/Aaron-Fine/int-M-">View the source on GitHub</a>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <article class="prose">
+          <h2>Where the time went</h2>
+          <p>
+            To find a cycle, the classifier compares the current orbit point
+            with earlier points at every lag up to the maximum period. Doing
+            that at every iteration is correct and simple, and on views full of
+            slowly settling orbits it dominated the render time.
+          </p>
+
+          <h2>The watched-lag kernel</h2>
+          <p>
+            The kernel that shipped still runs that full comparison, but only on
+            a schedule: on the first scanning iteration, then after gaps of 16,
+            32 and 64 iterations and every 128 after that, on the last
+            budgeted iteration, and whenever the single watched lag shows a
+            near repeat. Each full scan remembers the lag where the
+            orbit came closest to repeating, and on every other iteration the
+            kernel checks only that one lag. When an orbit settles, that lag is
+            its period.
+          </p>
+          <p>
+            Every hit still goes to the common verifier, so the kernel can
+            accept at the same iteration as the full scan or later, but never
+            with an answer the full scan would not give. That argument shows it
+            cannot give a wrong answer; matching every answer was measured
+            rather than proved:
+          </p>
+          <ul class="feature-list">
+            <li>
+              <strong>94.5% to 97.0% fewer comparisons</strong>
+              on every test case that scans.
+            </li>
+            <li>
+              <strong>No differences</strong>
+              in status, period or multiplier on any pixel of the frozen test
+              corpus, and all 572 release image-hash pairs matched.
+            </li>
+            <li>
+              <strong>No divergence under attack</strong>
+              in an adversarial search of 135,720 runs near deep component
+              centres.
+            </li>
+          </ul>
+
+          <h2>Closed forms for periods three and four</h2>
+          <p>
+            One budget was still missed after the new kernel: the default view
+            in Chrome took 292.6 ms against a 250 ms budget. Accepting periods
+            three and four by closed form, as described in
+            <a href="/projects/int-m/mathematics/">the mathematics</a>, brought
+            it to 195.6 ms. Those are the only pixels allowed to differ from
+            the reference, and every changed pixel was checked against a
+            higher-precision oracle.
+          </p>
+
+          <h2>How it was measured</h2>
+          <p>
+            Release numbers come from one declared target: a four-core
+            i7-1185G7 laptop on Fedora 44, running branded stable Chrome 155 and
+            Firefox 157. Each case runs as 21 warm pairs of old and new builds,
+            with bootstrap confidence intervals. A case counts as a regression
+            if its paired median is more than 5% or 20 ms slower and the
+            interval excludes zero. Across 13 cases in two browsers there were
+            no regressions, and every hard case's lower bound was above 3.7×.
+            Every latency budget was met in both browsers in the release session
+            of November 29, 2026.
+          </p>
+
+          <h2>What did not ship</h2>
+          <p>
+            Recording rejected work was part of the exit criteria, so each idea
+            that did not ship has its measurements and its reason written down.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <strong>Allocation-free kernel</strong>
+              Faster in Chrome but slower on some Firefox cases, so its gate was
+              not met there. Users got the watched-lag kernel instead, which
+              keeps its structure.
+            </li>
+            <li>
+              <strong>More workers</strong>
+              Going past four workers on the four-core target fell short of the
+              20% improvement bar, so the cap stayed at four.
+            </li>
+            <li>
+              <strong>Mirroring and cost-weighted bands</strong>
+              Conjugate mirroring was removed after measurement, and
+              cost-weighted banding was dropped when its cost signal proved a
+              poor predictor.
+            </li>
+            <li>
+              <strong>SIMD, Newton seeding and others</strong>
+              Not adopted, because no remaining budget miss needed them. Each
+              has a written condition for reopening.
+            </li>
+          </ul>
+        </article>
+
+        <aside class="sidebar">
+          <h2>Related</h2>
+          <ul>
+            <li><a href="/projects/int-m/">Project overview</a></li>
+            <li><a href="/projects/int-m/mathematics/">The mathematics</a></li>
+            <li><a href="/projects/int-m/sysml/">The SysML model</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-shell footer-inner">
+        <p>A project by Aaron Fine.</p>
+        <div class="footer-links">
+          <a href="/projects/">Projects</a>
+          <a href="https://github.com/Aaron-Fine/int-M-">Repository</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
