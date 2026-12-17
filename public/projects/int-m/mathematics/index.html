@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="How Mandelbrot Interiority decides whether a point settles into an attracting cycle, and how far each kind of answer can be trusted."
+    >
+    <meta name="theme-color" content="#274f43">
+    <title>The mathematics · Mandelbrot Interiority · Our Fine Family</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <script src="/theme.js?v=20260724-2"></script>
+    <link rel="stylesheet" href="/styles.css?v=20260724-2">
+  </head>
+  <body>
+    <header class="site-shell site-header">
+      <a class="brand" href="/" aria-label="Our Fine Family home">
+        <span class="brand-mark" aria-hidden="true">OF</span>
+        <span>Our Fine Family</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/aaron/">Aaron</a>
+        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/writing/">Writing</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="site-shell">
+      <!-- Initial draft (2026-12-17) written from the int-M repository for Aaron to edit before publishing. -->
+      <section class="page-intro">
+        <p class="eyebrow">int-M · The mathematics</p>
+        <h1>Deciding what a point does</h1>
+        <p class="lede">
+          Every colored pixel in int-M is a claim about one parameter of the quadratic family. This page describes the quantities behind those claims, the single procedure that accepts them, and how the project labels what is proved and what is only measured.
+        </p>
+        <div class="button-row">
+          <a class="button" href="/projects/int-m/">Back to Mandelbrot Interiority</a>
+          <a class="button secondary" href="https://github.com/Aaron-Fine/int-M-">View the source on GitHub</a>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <article class="prose">
+          <h2>The quantities</h2>
+          <p>
+            For each parameter <code>c</code>, int-M iterates
+            <code>f<sub>c</sub>(z) = z² + c</code> from the critical point
+            <code>z = 0</code>. Inside the Mandelbrot set that orbit can settle
+            into an attracting cycle of some period <code>p</code>. The cycle's
+            multiplier is the product of the derivatives around it,
+            <code>λ = ∏ 2z<sub>j</sub></code>, and the cycle attracts when
+            <code>|λ| &lt; 1</code>.
+          </p>
+          <p>
+            The stability view colors by
+            <code>κ = −log|λ| / p</code>, the rate of attraction per step, so
+            cycles of different periods can be compared on one scale. At a
+            component centre the multiplier is zero, and the project defines
+            <code>κ = +∞</code> there rather than leaving it undefined. The
+            multiplier and period views show <code>λ</code> and <code>p</code>
+            directly.
+          </p>
+          <p>
+            The derivative with respect to the parameter follows the recurrence
+            <code>B<sub>j+1</sub> = 2z<sub>j</sub>B<sub>j</sub> + 1</code>, and a
+            verified cycle point moves with the parameter as
+            <code>dz*/dc = B / (1 − λ)</code>. That relation predicts where a
+            cycle sits at a nearby parameter, and it becomes ill-conditioned as
+            <code>λ</code> approaches 1, which is why any reuse of it is guarded.
+          </p>
+
+          <h2>One procedure accepts every answer</h2>
+          <p>
+            Fast paths, closed forms and search heuristics may propose a cycle,
+            but only a common verifier may accept one. It checks that the orbit
+            closes within a versioned tolerance, that the cycle attracts with a
+            margin to spare, and that no shorter period explains the same
+            orbit. That last check has three outcomes: accept, exclude, or
+            ambiguous. An ambiguous or exhausted case is reported as
+            unresolved rather than guessed.
+          </p>
+          <p>
+            The tolerances are engineering policy with recorded provenance, not
+            mathematical facts, and they are versioned with the verifier so a
+            change to them is a visible change to the program's answers.
+          </p>
+
+          <h2>Closed forms for short periods</h2>
+          <ul class="feature-list">
+            <li>
+              <strong>Periods one and two</strong>
+              The main cardioid and period-two bulb tests, evaluated in
+              floating point and still gated by the verifier's attraction
+              margin.
+            </li>
+            <li>
+              <strong>Period three</strong>
+              The period-three multipliers have a closed form,
+              <code>λ = 4(c + 2) ± 4i·c·√(4c + 7)</code>. The code accepts
+              through the same margin plus a derived allowance for
+              floating-point rounding.
+            </li>
+            <li>
+              <strong>Period four</strong>
+              A cubic gives a candidate multiplier, but the candidate is not
+              trusted. The code accepts only when a disk around it provably
+              contains a root with <code>|λ|</code> safely below 1, using
+              Rouché's theorem. The floating-point bounds for that disk are
+              argued on paper and checked in exact arithmetic on 19,664
+              parameters every time the tests run.
+            </li>
+          </ul>
+
+          <h2>Labelling every claim</h2>
+          <p>
+            The project keeps a claim taxonomy and holds its own writing to it.
+            Each result is labelled as a theorem, a closed form evaluated in
+            floating point, a certified enclosure, a floating-point result
+            checked by the verifier, a heuristic candidate, an experiment, or a
+            rejected shortcut. Only theorems may be called proved, and
+            "certified" is reserved for a proven enclosure, which today means
+            only the period-four disk.
+          </p>
+
+          <h2>What Lean checks, and what it does not</h2>
+          <p>
+            The Lean 4 proof base checks the exact identities behind the short
+            periods: the factorizations of the period-three and period-four
+            polynomials, their multiplier relations, and that an attracting
+            period-four root has exact minimal period four. It also checks the
+            exact-rational model of the verifier.
+          </p>
+          <div class="note">
+            <strong>Outside the proofs:</strong> the resultant identity that
+            links each multiplier to a real cycle is checked with computer
+            algebra, uniqueness of the attracting cycle comes from the
+            literature, the floating-point budgets are written arguments, and
+            nothing yet proves the TypeScript code matches the exact model.
+          </div>
+
+          <h2>Where it goes next</h2>
+          <p>
+            Research for the next phase looks at reusing work across a tile of
+            parameters, including a parameter series whose next coefficient
+            follows <code>C<sub>n+1</sub> = 2Z<sub>n</sub>C<sub>n</sub> + B<sub>n</sub>²</code>.
+            Its recurrence and error budgets are checked in Lean for an exact
+            reference model. No production series accelerator exists yet, and
+            one ships only if a measured browser run shows it pays for itself.
+          </p>
+        </article>
+
+        <aside class="sidebar">
+          <h2>Related</h2>
+          <ul>
+            <li><a href="/projects/int-m/">Project overview</a></li>
+            <li><a href="/projects/int-m/performance/">The performance work</a></li>
+            <li><a href="/projects/int-m/sysml/">The SysML model</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-shell footer-inner">
+        <p>A project by Aaron Fine.</p>
+        <div class="footer-links">
+          <a href="/projects/">Projects</a>
+          <a href="https://github.com/Aaron-Fine/int-M-">Repository</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
