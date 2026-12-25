@@ -1,0 +1,208 @@
+/* Modeler bakeoff page styles, scoped to .bakeoff so the site header and footer keep their own look. */
+main.bakeoff { padding: 0; }
+.bakeoff h1, .bakeoff h2, .bakeoff h3 { font-family: inherit; max-width: none; }
+.bakeoff a:hover { color: inherit; }
+.bakeoff a:focus-visible { border-radius: 0; }
+
+.bakeoff { color-scheme: dark; --ground: #0c0c0c; --raised: #191919; --line: #333; --ink: #f1f1f1; --soft: #ababab; --owner: #74adff; --gap: 6px; }
+.bakeoff * { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 64px; }
+.bakeoff { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.55 "Avenir Next", "Segoe UI Variable Text", "Adwaita Sans", system-ui, sans-serif; overflow-x: clip; }
+.bakeoff .band { max-width: 1560px; margin: auto; padding: clamp(40px, 6vw, 96px) max(4vw, 16px); }
+.bakeoff h1, .bakeoff h2, .bakeoff h3, .bakeoff h4, .bakeoff h5, .bakeoff h6, .bakeoff p, .bakeoff dl, .bakeoff dd, .bakeoff figure, .bakeoff blockquote, .bakeoff ul { margin: 0; }
+.bakeoff h1 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.05; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+.bakeoff h2 { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.05; font-weight: 600; letter-spacing: -.025em; }
+.bakeoff h3 { font-size: 24px; line-height: 1.2; font-weight: 600; margin: 48px 0 12px; }
+.bakeoff h5 { font-size: 14px; font-weight: 600; }
+.bakeoff h6 { font-size: 14px; font-weight: 400; color: var(--soft); margin-top: 10px; }
+.bakeoff p, .bakeoff li { max-width: 72ch; }
+.bakeoff a { color: inherit; text-underline-offset: 3px; text-decoration-color: #777; }
+.bakeoff img { display: block; max-width: 100%; }
+.bakeoff button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.bakeoff :focus-visible { outline: 2px solid var(--owner); outline-offset: 2px; }
+.bakeoff .scroll { overflow-x: auto; }
+.bakeoff .bo-note, .bakeoff .bo-status, .bakeoff .facts { font-size: 14px; color: var(--soft); }
+.bakeoff .bo-note { margin-top: 10px; }
+.bakeoff .pending { color: var(--soft); padding: 14px 16px; background: var(--raised); max-width: none; }
+.bakeoff * + .pending { margin-top: 16px; }
+.bakeoff .row .pending { margin-top: 0; }
+.bakeoff h2 + .scroll, .bakeoff blockquote + .scroll { margin-top: 24px; }
+.bakeoff .none { color: var(--soft); }
+.bakeoff .own { color: var(--owner); }
+.bakeoff small { font-size: 14px; font-weight: 400; color: var(--soft); }
+.bakeoff .bo-lede { margin: 12px 0 20px; color: #d0d0d0; }/* top */
+
+
+
+.bakeoff .top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 32px clamp(28px, 4vw, 72px); padding-block: clamp(28px, 3vw, 48px); align-items: start; }
+.bakeoff .intro { font-size: 18px; margin: 16px 0 10px; }
+.bakeoff .standings { margin-top: 24px; }
+.bakeoff .agree { margin-top: 22px; font-size: 18px; line-height: 1.5; }
+.bakeoff .verdict { margin-top: 14px; font-size: 15px; color: var(--soft); }
+.bakeoff .verdict b { color: var(--ink); }
+.bakeoff .wall { display: grid; gap: var(--gap); }
+.bakeoff .row { display: grid; grid-template-columns: 118px repeat(4, minmax(0, 1fr)); gap: var(--gap); align-items: center; font-size: 14px; }
+.bakeoff .row > a:first-child { line-height: 1.25; padding-right: 8px; text-decoration: none; }
+.bakeoff .row > a:first-child:hover { text-decoration: underline; }
+.bakeoff .row .pending { grid-column: 2 / -1; }
+.bakeoff .head { color: var(--soft); }
+.bakeoff .shot { position: relative; display: block; background: #000; }
+.bakeoff .shot img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 9%; }
+.bakeoff .shot > span:not(.pencil) { position: absolute; left: 0; bottom: 0; background: var(--ground); padding: 1px 8px 0 2px; font-weight: 600; }
+.bakeoff .shot .pencil { position: absolute; right: 4px; top: 4px; background: rgb(12 12 12 / .82); border-radius: 50%; }/* the owner's mark */
+
+
+
+.bakeoff .pencil { position: relative; display: inline-grid; place-items: center; width: 36px; height: 29px; color: var(--owner); vertical-align: middle; }
+.bakeoff .pencil svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bakeoff .pencil path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.bakeoff .pencil b { font-size: 15px; line-height: 1; }/* section links */
+
+
+
+.bakeoff nav { position: sticky; top: 0; z-index: 2; display: flex; gap: 4px; padding: 0 max(4vw - 12px, 4px); background: var(--ground); border-block: 1px solid var(--line); }
+.bakeoff nav a { flex: none; padding: 11px 12px; font-size: 15px; text-decoration: none; color: var(--soft); }
+.bakeoff nav a:hover { color: var(--ink); }/* tables */
+
+
+
+.bakeoff table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.bakeoff th, .bakeoff td { padding: 9px 10px; text-align: right; font-weight: 400; white-space: nowrap; }
+.bakeoff th:first-child, .bakeoff td:first-child { text-align: left; padding-left: 0; }
+.bakeoff thead th { font-size: 14px; line-height: 1.25; color: var(--soft); vertical-align: bottom; white-space: normal; }
+.bakeoff thead th.own { color: var(--owner); }
+.bakeoff tbody tr { border-top: 1px solid var(--line); }
+.bakeoff tbody th { font-weight: 600; }
+.bakeoff .standings tbody { font-size: 18px; }
+.bakeoff .lead b { display: inline-block; min-width: 3.4em; }
+.bakeoff .bar { position: relative; display: inline-block; width: 90px; height: 8px; margin-left: 10px; }
+.bakeoff .bar:not(.plain)::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: #888; }
+.bakeoff .bar i { position: absolute; top: 0; bottom: 0; background: #d8d8d8; }
+.bakeoff .bar.plain { background: #2c2c2c; }
+.bakeoff .board th a { display: inline-block; min-width: 1.6em; font-size: 20px; font-weight: 600; }
+.bakeoff .wide { min-width: 720px; }
+.bakeoff .wide th, .bakeoff .wide td { text-align: left; padding-left: 0; padding-right: 24px; }
+.bakeoff .wide + .bo-lede, .bakeoff .scroll + .bo-lede { margin-top: 20px; }
+.bakeoff .order { letter-spacing: .12em; }
+.bakeoff .heatmap { border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: 14px; }
+.bakeoff .heatmap th, .bakeoff .heatmap td { padding: 5px 4px; text-align: center; }
+.bakeoff .heatmap th:first-child { width: 36%; text-align: left; padding-left: 0; font-weight: 400; white-space: normal; line-height: 1.25; }
+.bakeoff .heatmap .heat { font-weight: 600; }
+.bakeoff .heatmap .why td { white-space: normal; text-align: left; color: var(--soft); padding: 0 0 12px; }/* subject */
+
+
+
+.bakeoff .subject, .bakeoff #round-2, .bakeoff #judges, .bakeoff #method, .bakeoff #reveal { border-top: 1px solid var(--line); }
+.bakeoff .brief { margin-top: 14px; font-size: 18px; color: #d0d0d0; }
+.bakeoff .brief details p { font-size: 16px; }
+.bakeoff .lookup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 88px); margin-top: 28px; align-items: start; }
+.bakeoff blockquote p { font-size: 18px; line-height: 1.5; color: var(--owner); }
+.bakeoff blockquote footer { font-size: 14px; color: var(--soft); margin-top: 8px; }
+.bakeoff .entry { margin-top: clamp(48px, 6vw, 88px); }
+.bakeoff h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-bottom: 12px; font-size: 16px; }
+.bakeoff .letter { font-size: 44px; line-height: 1; font-weight: 600; }
+.bakeoff .named { font-size: 30px; letter-spacing: -.02em; }
+.bakeoff .places { display: flex; gap: 20px; margin-left: auto; font-weight: 400; color: var(--soft); }
+.bakeoff .places span b { color: var(--ink); }
+.bakeoff .places .own, .bakeoff .places .pencil b { color: var(--owner); }
+.bakeoff .look { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
+.bakeoff .look aside { position: sticky; top: 64px; }
+.bakeoff .facts { margin-top: 12px; }
+.bakeoff .heroes { display: flex; gap: var(--gap); margin-bottom: var(--gap); }
+.bakeoff .pile { display: grid; gap: var(--gap); align-content: space-between; }
+.bakeoff .pile > div { flex: none !important; }
+.bakeoff .pic { display: block; width: 100%; background: #000; cursor: zoom-in; }
+.bakeoff .pic img { width: 100%; height: auto; }
+.bakeoff .pic:hover img { filter: brightness(1.12); }
+.bakeoff .crop { position: relative; aspect-ratio: 1; overflow: hidden; }
+.bakeoff .crop img { position: absolute; max-width: none; }
+.bakeoff .strips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.bakeoff .strip h5 { font-weight: 400; color: var(--soft); margin-bottom: 4px; }
+.bakeoff .cells { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; }
+.bakeoff details { margin-top: 16px; }
+.bakeoff summary { width: fit-content; padding: 10px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #777; }
+.bakeoff details > section { margin: 12px 0 18px; }
+.bakeoff .remarks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px; font-size: 15px; }
+.bakeoff .remarks ul { padding-left: 18px; }
+.bakeoff .remarks li { margin-top: 6px; }
+.bakeoff .see { color: var(--soft); text-decoration: underline; text-underline-offset: 3px; padding: 2px 0; }
+.bakeoff .see:hover { color: var(--ink); }
+
+.bakeoff .plainly b { color: var(--ink); font-weight: 600; }/* one section per model */
+
+
+
+.bakeoff .model { border-top: 1px solid var(--line); }
+.bakeoff .plainly { margin-top: 20px; }
+.bakeoff .plainly p { margin-top: 10px; color: #d0d0d0; }
+.bakeoff .figures { display: grid; grid-template-columns: repeat(8, auto); justify-content: space-between; gap: 16px 20px; margin: 20px 0 8px; }
+.bakeoff .figures dt { font-weight: 400; font-size: 14px; color: var(--soft); }
+.bakeoff .figures .own dt { color: var(--owner); }
+.bakeoff .figures dd { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bakeoff .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; margin-top: 28px; align-items: start; }
+.bakeoff .bo-card + .bo-card { margin-top: 40px; }
+.bakeoff .cards > .bo-card { margin-top: 0; }
+.bakeoff .bo-card h4 { font-size: 18px; }/* before and after */
+
+
+
+.bakeoff .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.bakeoff figcaption { font-size: 15px; margin-bottom: 6px; }
+.bakeoff .ba { display: grid; gap: var(--gap); }
+.bakeoff .stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+.bakeoff .gain { margin-bottom: 12px; }
+.bakeoff .gain b { font-size: 32px; line-height: 1; margin-right: 4px; }
+
+.bakeoff .closing { margin-top: 28px; }
+.bakeoff .closing p { margin-top: 6px; }
+.bakeoff .fresh p { margin-top: 10px; }
+.bakeoff .fresh li { margin-top: 4px; }/* judges and method */
+
+
+
+.bakeoff .lenient, .bakeoff .method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; }
+.bakeoff .method { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); margin-top: 28px; }
+.bakeoff dt { font-weight: 600; }
+.bakeoff .method dd { color: #c4c4c4; font-size: 15px; margin-top: 4px; }
+.bakeoff .lenient b { font-size: 32px; }
+.bakeoff .lenient small { display: block; font-size: 14px; color: var(--soft); }/* viewer */
+
+
+
+.bakeoff dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #060606; color: var(--ink); }
+.bakeoff dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.bakeoff .stage { display: grid; place-items: center; overflow: hidden; }
+.bakeoff .frame { position: relative; overflow: hidden; }
+.bakeoff .frame img { position: absolute; max-width: none; height: auto; }
+.bakeoff .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px max(2vw, 12px); background: var(--raised); }
+.bakeoff .tools p { flex: 1 1 240px; font-size: 14px; color: var(--soft); }
+.bakeoff .tools button { min-height: 44px; min-width: 44px; padding: 0 12px; }
+.bakeoff .tools button:hover { background: #2c2c2c; }
+.bakeoff .peers button[aria-current] { background: var(--ink); color: #000; }
+
+@media (max-width: 1100px) {
+  .bakeoff .top, .bakeoff .lookup, .bakeoff .look { grid-template-columns: minmax(0, 1fr); }
+  .bakeoff .look aside { position: static; max-width: 560px; }
+}
+@media (max-width: 1100px) { .bakeoff .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .bakeoff .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bakeoff .cards { grid-template-columns: minmax(0, 1fr); }
+  .bakeoff .shot > span:not(.pencil) { position: static; display: block; padding: 2px 0 0; font-size: 13px; line-height: 1.25; }
+  .bakeoff .row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bakeoff .row > a:first-child, .bakeoff .row.head > span:first-child, .bakeoff .row .pending { grid-column: 1 / -1; }
+  .bakeoff .row > a:first-child { padding-top: 8px; }
+  .bakeoff .shot .pencil { width: 30px; height: 24px; right: 2px; top: 2px; }
+  .bakeoff th, .bakeoff td { padding-inline: 5px; }
+  .bakeoff thead th { font-size: 13px; }
+  .bakeoff .standings tbody { font-size: 16px; }
+  .bakeoff .standings .bar { display: none; }
+  .bakeoff .lead b { min-width: 0; }
+  .bakeoff .board .bar { display: none; }
+  .bakeoff .cells { display: flex; overflow-x: auto; }
+  .bakeoff .cells .pic { flex: 0 0 38vw; }
+  .bakeoff .remarks, .bakeoff .lenient { grid-template-columns: minmax(0, 1fr); }
+  .bakeoff .pairs { gap: 8px; }
+  .bakeoff .places { margin-left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
