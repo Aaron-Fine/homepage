@@ -68,6 +68,7 @@ public/
 │   ├── homelab/
 │   ├── int-m/
 │   ├── mechanical-use-limiter/
+│   ├── model-bakeoff/
 │   └── morning-briefing/
 ├── writing/
 │   └── software-evaluation/
