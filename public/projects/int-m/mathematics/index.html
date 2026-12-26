@@ -64,6 +64,58 @@
             is certain to grow without limit.
           </p>
 
+          <figure class="case-figure">
+              <svg class="math-figure" style="width: 100%; height: auto" viewBox="0 0 640 300" role="img" aria-labelledby="figA-title" xmlns="http://www.w3.org/2000/svg">
+              <title id="figA-title">Distance from zero at each step for c = 1, which passes 2 and grows without limit, and c = −1, which bounces between 0 and 1 forever</title>
+              <g style="font: 13px system-ui, sans-serif; fill: var(--copy)">
+              <line x1="56" x2="616" y1="252.0" y2="252.0" style="stroke: var(--line)"/>
+              <text x="46" y="256.0" text-anchor="end">0</text>
+              <line x1="56" x2="616" y1="214.0" y2="214.0" style="stroke: var(--line)"/>
+              <text x="46" y="218.0" text-anchor="end">1</text>
+              <line x1="56" x2="616" y1="176.0" y2="176.0" style="stroke: var(--line)"/>
+              <text x="46" y="180.0" text-anchor="end">2</text>
+              <line x1="56" x2="616" y1="138.0" y2="138.0" style="stroke: var(--line)"/>
+              <text x="46" y="142.0" text-anchor="end">3</text>
+              <line x1="56" x2="616" y1="100.0" y2="100.0" style="stroke: var(--line)"/>
+              <text x="46" y="104.0" text-anchor="end">4</text>
+              <line x1="56" x2="616" y1="62.0" y2="62.0" style="stroke: var(--line)"/>
+              <text x="46" y="66.0" text-anchor="end">5</text>
+              <line x1="56" x2="616" y1="24.0" y2="24.0" style="stroke: var(--line)"/>
+              <text x="46" y="28.0" text-anchor="end">6</text>
+              <text x="56.0" y="272" text-anchor="middle">0</text>
+              <text x="149.3" y="272" text-anchor="middle">1</text>
+              <text x="242.7" y="272" text-anchor="middle">2</text>
+              <text x="336.0" y="272" text-anchor="middle">3</text>
+              <text x="429.3" y="272" text-anchor="middle">4</text>
+              <text x="522.7" y="272" text-anchor="middle">5</text>
+              <text x="616.0" y="272" text-anchor="middle">6</text>
+              <text x="336" y="294" text-anchor="middle">step</text>
+              <text x="16" y="138" text-anchor="middle" transform="rotate(-90 16 138)">distance from 0</text>
+              <line x1="56" x2="616" y1="176.0" y2="176.0" style="stroke: var(--ochre); stroke-width: 2; stroke-dasharray: 6 5"/>
+              <text x="612" y="168.0" text-anchor="end" style="fill: var(--ochre)">past 2, it always escapes</text>
+              <polyline fill="none" style="stroke: var(--forest); stroke-width: 2.5" points="56.0,252.0 149.3,214.0 242.7,252.0 336.0,214.0 429.3,252.0 522.7,214.0 616.0,252.0"/>
+              <circle cx="56.0" cy="252.0" r="4.5" style="fill: var(--forest)"/>
+              <circle cx="149.3" cy="214.0" r="4.5" style="fill: var(--forest)"/>
+              <circle cx="242.7" cy="252.0" r="4.5" style="fill: var(--forest)"/>
+              <circle cx="336.0" cy="214.0" r="4.5" style="fill: var(--forest)"/>
+              <circle cx="429.3" cy="252.0" r="4.5" style="fill: var(--forest)"/>
+              <circle cx="522.7" cy="214.0" r="4.5" style="fill: var(--forest)"/>
+              <circle cx="616.0" cy="252.0" r="4.5" style="fill: var(--forest)"/>
+              <text x="392.0" y="202.6" style="fill: var(--forest); font-weight: 600">c = −1 repeats</text>
+              <polyline fill="none" style="stroke: var(--ochre); stroke-width: 2.5" points="56.0,252.0 149.3,214.0 242.7,176.0 336.0,62.0 347.2,24.0"/>
+              <circle cx="56.0" cy="252.0" r="4.5" style="fill: var(--ochre)"/>
+              <circle cx="149.3" cy="214.0" r="4.5" style="fill: var(--ochre)"/>
+              <circle cx="242.7" cy="176.0" r="4.5" style="fill: var(--ochre)"/>
+              <circle cx="336.0" cy="62.0" r="4.5" style="fill: var(--ochre)"/>
+              <text x="359.3" y="39.2" style="fill: var(--ochre); font-weight: 600">c = 1 escapes: next 26, then 677</text>
+              </g></svg>
+            <figcaption>
+              How far from zero the value is at each step. With
+              <code>c = 1</code> it passes 2 at step two and then grows without
+              limit; with <code>c = −1</code> it bounces between 0 and 1 forever.
+            </figcaption>
+          </figure>
+
           <h2>How it is usually drawn</h2>
           <p>
             Most Mandelbrot pictures use the escape-time method. Each pixel
@@ -74,6 +126,22 @@
             edge. A pixel that never escapes within the limit is assumed to be
             inside and is usually painted black.
           </p>
+
+          <figure class="case-figure">
+            <img
+              src="/assets/int-m/escape-time.webp"
+              alt="The Mandelbrot set drawn by escape time: a black cardioid and bulbs surrounded by bands of orange and teal"
+              width="960"
+              height="720"
+              loading="lazy"
+            >
+            <figcaption>
+              An escape-time render made for this page. The outside is colored
+              by how many steps each point took to pass distance 2. Everything
+              that had not escaped after 600 steps is black, so the whole
+              inside looks the same.
+            </figcaption>
+          </figure>
           <p>
             That method describes the outside well and says almost nothing
             about the inside. Every interior point gets the same color, and
@@ -93,6 +161,89 @@
             found: the period, how strongly the cycle attracts, and a related
             quantity called the multiplier.
           </p>
+
+          <figure class="case-figure">
+              <svg class="math-figure" style="width: 100%; max-width: 30rem; height: auto; margin: 0 auto" viewBox="0 0 560 532" role="img" aria-labelledby="figB-title" xmlns="http://www.w3.org/2000/svg">
+              <title id="figB-title">The first 45 values of z for c = −0.15 + 0.68i, starting at zero and closing in on three points that it visits in turn</title>
+              <g style="font: 13px system-ui, sans-serif; fill: var(--copy)">
+              <line x1="20" x2="460" y1="465.9" y2="465.9" style="stroke: var(--line)"/>
+              <line x1="413.1" x2="413.1" y1="20" y2="512" style="stroke: var(--line)"/>
+              <polyline fill="none" style="stroke: var(--sage); stroke-width: 1.2; opacity: 0.8" points="413.1,465.9 325.0,66.9 66.9,186.6 396.3,396.4 317.3,70.9 74.7,195.9 395.8,378.4 312.5,72.1 77.9,202.0 397.7,368.5 309.3,72.0 79.0,206.3 400.4,362.6 307.1,71.4 78.9,209.4 403.2,359.1 305.8,70.5 78.2,211.5 405.8,357.3 305.0,69.6 77.3,212.9 408.1,356.6 304.7,68.8 76.2,213.6 409.9,356.6 304.7,68.1 75.4,213.9 411.1,357.1 304.9,67.7 74.7,213.8 411.9,357.7 305.1,67.4 74.2,213.6 412.3,358.4 305.3,67.2 73.9,213.3 412.3,359.0 305.5,67.2 73.8,213.1 412.2,359.4 305.7,67.2 73.8,212.8 412.1,359.6 305.8,67.3 73.8,212.7 411.9,359.7"/>
+              <circle cx="413.1" cy="465.9" r="3.2" style="fill: var(--forest); opacity: 1.00"/>
+              <circle cx="325.0" cy="66.9" r="3.2" style="fill: var(--forest); opacity: 0.98"/>
+              <circle cx="66.9" cy="186.6" r="3.2" style="fill: var(--forest); opacity: 0.96"/>
+              <circle cx="396.3" cy="396.4" r="3.2" style="fill: var(--forest); opacity: 0.93"/>
+              <circle cx="317.3" cy="70.9" r="3.2" style="fill: var(--forest); opacity: 0.91"/>
+              <circle cx="74.7" cy="195.9" r="3.2" style="fill: var(--forest); opacity: 0.89"/>
+              <circle cx="395.8" cy="378.4" r="3.2" style="fill: var(--forest); opacity: 0.87"/>
+              <circle cx="312.5" cy="72.1" r="3.2" style="fill: var(--forest); opacity: 0.84"/>
+              <circle cx="77.9" cy="202.0" r="3.2" style="fill: var(--forest); opacity: 0.82"/>
+              <circle cx="397.7" cy="368.5" r="3.2" style="fill: var(--forest); opacity: 0.80"/>
+              <circle cx="309.3" cy="72.0" r="3.2" style="fill: var(--forest); opacity: 0.78"/>
+              <circle cx="79.0" cy="206.3" r="3.2" style="fill: var(--forest); opacity: 0.76"/>
+              <circle cx="400.4" cy="362.6" r="3.2" style="fill: var(--forest); opacity: 0.73"/>
+              <circle cx="307.1" cy="71.4" r="3.2" style="fill: var(--forest); opacity: 0.71"/>
+              <circle cx="78.9" cy="209.4" r="3.2" style="fill: var(--forest); opacity: 0.69"/>
+              <circle cx="403.2" cy="359.1" r="3.2" style="fill: var(--forest); opacity: 0.67"/>
+              <circle cx="305.8" cy="70.5" r="3.2" style="fill: var(--forest); opacity: 0.64"/>
+              <circle cx="78.2" cy="211.5" r="3.2" style="fill: var(--forest); opacity: 0.62"/>
+              <circle cx="405.8" cy="357.3" r="3.2" style="fill: var(--forest); opacity: 0.60"/>
+              <circle cx="305.0" cy="69.6" r="3.2" style="fill: var(--forest); opacity: 0.58"/>
+              <circle cx="77.3" cy="212.9" r="3.2" style="fill: var(--forest); opacity: 0.56"/>
+              <circle cx="408.1" cy="356.6" r="3.2" style="fill: var(--forest); opacity: 0.53"/>
+              <circle cx="304.7" cy="68.8" r="3.2" style="fill: var(--forest); opacity: 0.51"/>
+              <circle cx="76.2" cy="213.6" r="3.2" style="fill: var(--forest); opacity: 0.49"/>
+              <circle cx="409.9" cy="356.6" r="3.2" style="fill: var(--forest); opacity: 0.47"/>
+              <circle cx="304.7" cy="68.1" r="3.2" style="fill: var(--forest); opacity: 0.44"/>
+              <circle cx="75.4" cy="213.9" r="3.2" style="fill: var(--forest); opacity: 0.42"/>
+              <circle cx="411.1" cy="357.1" r="3.2" style="fill: var(--forest); opacity: 0.40"/>
+              <circle cx="304.9" cy="67.7" r="3.2" style="fill: var(--forest); opacity: 0.38"/>
+              <circle cx="74.7" cy="213.8" r="3.2" style="fill: var(--forest); opacity: 0.36"/>
+              <circle cx="411.9" cy="357.7" r="3.2" style="fill: var(--forest); opacity: 0.33"/>
+              <circle cx="305.1" cy="67.4" r="3.2" style="fill: var(--forest); opacity: 0.31"/>
+              <circle cx="74.2" cy="213.6" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="412.3" cy="358.4" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="305.3" cy="67.2" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="73.9" cy="213.3" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="412.3" cy="359.0" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="305.5" cy="67.2" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="73.8" cy="213.1" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="412.2" cy="359.4" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="305.7" cy="67.2" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="73.8" cy="212.8" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="412.1" cy="359.6" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="305.8" cy="67.3" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="73.8" cy="212.7" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="411.9" cy="359.7" r="3.2" style="fill: var(--forest); opacity: 0.30"/>
+              <circle cx="411.5" cy="359.6" r="9" style="fill: none; stroke: var(--ochre); stroke-width: 2.5"/>
+              <circle cx="305.8" cy="67.5" r="9" style="fill: none; stroke: var(--ochre); stroke-width: 2.5"/>
+              <circle cx="74.1" cy="212.7" r="9" style="fill: none; stroke: var(--ochre); stroke-width: 2.5"/>
+              <text x="423.1" y="483.9" style="font-weight: 600">start at 0</text>
+              <text x="425.5" y="363.6" style="fill: var(--ochre); font-weight: 600">the 3-cycle</text>
+              </g></svg>
+            <figcaption>
+              The first 45 values for <code>c = −0.15 + 0.68i</code>, in the
+              period-three bulb. Starting at 0, the values circle three points
+              and close in on them a little more with each lap.
+            </figcaption>
+          </figure>
+
+          <figure class="case-figure">
+            <img
+              src="/assets/int-m/interior-period.webp"
+              alt="The same view with the outside pale and each bulb filled with a color for its period, shaded lighter toward its edge"
+              width="960"
+              height="720"
+              loading="lazy"
+            >
+            <figcaption>
+              The same view with the inside colored by what the orbit does,
+              made for this page with a simple cycle finder rather than int-M's
+              verifier. Color shows the period (<span style="display:inline-block;width:0.8em;height:0.8em;border-radius:0.2em;vertical-align:-0.05em;background:rgb(39, 79, 67)"></span> 1, <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:0.2em;vertical-align:-0.05em;background:rgb(157, 93, 34)"></span> 2, <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:0.2em;vertical-align:-0.05em;background:rgb(70, 110, 170)"></span> 3, <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:0.2em;vertical-align:-0.05em;background:rgb(196, 150, 60)"></span> 4, <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:0.2em;vertical-align:-0.05em;background:rgb(140, 70, 120)"></span> 5, and so on), and
+              paler shading near a bulb's edge means the cycle attracts more
+              weakly.
+            </figcaption>
+          </figure>
           <p>
             It also refuses to guess. Every pixel gets one of three outcomes:
             it settled into a checked cycle, it escaped, or it is unresolved
