@@ -4,6 +4,10 @@ main.bakeoff { padding: 0; }
 .bakeoff a:hover { color: inherit; }
 .bakeoff a:focus-visible { border-radius: 0; }
 .bakeoff .eyebrow { margin-bottom: 1rem; }
+.bakeoff .standings .bar { width: 48px; margin-left: 6px; }
+.bakeoff .standings th, .bakeoff .standings td { padding-inline: 6px; }
+.bakeoff nav { scrollbar-width: none; }
+.bakeoff nav::-webkit-scrollbar { display: none; }
 
 .bakeoff { --ground: transparent; --raised: var(--surface); --soft: var(--muted); --owner: var(--ochre); --gap: 6px; }
 .bakeoff * { box-sizing: border-box; min-width: 0; }
