@@ -62,17 +62,23 @@ The existing layout will size and crop the image automatically.
 ```text
 public/
 ├── index.html
+├── about/
 ├── aaron/
 │   └── patents-and-engineering/
 ├── projects/
 │   ├── homelab/
 │   ├── int-m/
+│   │   ├── mathematics/
+│   │   ├── performance/
+│   │   └── sysml/
 │   ├── mechanical-use-limiter/
 │   ├── model-bakeoff/
 │   └── morning-briefing/
 ├── writing/
 │   └── software-evaluation/
 ├── assets/
+│   ├── int-m/
+│   └── share/
 ├── styles.css
 ├── theme.js
 ├── 404.html

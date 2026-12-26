@@ -410,6 +410,17 @@ main {
   font-weight: 750;
 }
 
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: auto;
+}
+
+.card-links .card-link {
+  margin-top: 0;
+}
+
 .card-kicker,
 .status {
   display: inline-flex;
@@ -507,11 +518,14 @@ main {
 }
 
 .case-figure img {
-  width: 100%;
+  /* Show the whole photo at its own shape: never stretch it past its
+     natural width or crop it to fill a box. */
+  width: auto;
+  max-width: 100%;
+  height: auto;
   max-height: 34rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  object-fit: cover;
   box-shadow: var(--small-shadow);
 }
 
