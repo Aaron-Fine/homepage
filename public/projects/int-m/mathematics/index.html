@@ -36,7 +36,7 @@
         <p class="eyebrow">int-M · The mathematics</p>
         <h1>Deciding what a point does</h1>
         <p class="lede">
-          Every colored pixel in int-M is a claim about one parameter of the quadratic family. This page describes the quantities behind those claims, the single procedure that accepts them, and how the project labels what is proved and what is only measured.
+          A short introduction to the Mandelbrot set and how it is usually drawn, then what int-M does differently, then the details: the quantities behind each color, the one procedure that accepts every answer, and how the project labels what is proved and what is only measured.
         </p>
         <div class="button-row">
           <a class="button" href="/projects/int-m/">Back to Mandelbrot Interiority</a>
@@ -46,6 +46,61 @@
 
       <div class="content-grid">
         <article class="prose">
+          <h2>The Mandelbrot set in brief</h2>
+          <p>
+            Pick a complex number <code>c</code>. Start at
+            <code>z = 0</code> and apply the rule <code>z → z² + c</code> over
+            and over, so each result feeds the next step. Either the numbers
+            grow without limit, or they stay bounded forever. The
+            <a href="https://en.wikipedia.org/wiki/Mandelbrot_set">Mandelbrot set</a>
+            is every <code>c</code> for which they stay bounded.
+          </p>
+          <p>
+            Two examples show both cases. With <code>c = 1</code> the sequence
+            runs 0, 1, 2, 5, 26, 677, and keeps growing, so 1 is outside the
+            set. With <code>c = −1</code> it runs 0, −1, 0, −1, and repeats
+            forever, so −1 is inside. A useful fact makes the first case easy
+            to detect: once a value's distance from zero passes 2, the sequence
+            is certain to grow without limit.
+          </p>
+
+          <h2>How it is usually drawn</h2>
+          <p>
+            Most Mandelbrot pictures use the escape-time method. Each pixel
+            stands for one value of <code>c</code>. The program iterates up to
+            some limit, say a thousand steps, and records the step at which the
+            value first passed distance 2. That count picks the pixel's color,
+            which produces the familiar bands and glowing filaments around the
+            edge. A pixel that never escapes within the limit is assumed to be
+            inside and is usually painted black.
+          </p>
+          <p>
+            That method describes the outside well and says almost nothing
+            about the inside. Every interior point gets the same color, and
+            "inside" really means "did not escape before the program gave up",
+            so a slowly escaping point near the edge can be painted black as
+            well.
+          </p>
+
+          <h2>What int-M does differently</h2>
+          <p>
+            int-M looks at what the sequence does when it does not escape. In
+            the cardioid and the round bulbs of the familiar shape, the sequence
+            is drawn ever closer to a repeating cycle of values. At
+            <code>c = −1</code> it lands on its cycle, 0 and −1, exactly. Each bulb has its own cycle length, called its period,
+            and points deep in a bulb settle faster than points near its edge.
+            int-M finds that cycle, checks it, and colors the inside by what it
+            found: the period, how strongly the cycle attracts, and a related
+            quantity called the multiplier.
+          </p>
+          <p>
+            It also refuses to guess. Every pixel gets one of three outcomes:
+            it settled into a checked cycle, it escaped, or it is unresolved
+            because the program ran out of budget before it could decide. An
+            unresolved pixel is shown as unresolved rather than painted black.
+            The rest of this page describes how those decisions are made.
+          </p>
+
           <h2>The quantities</h2>
           <p>
             For each parameter <code>c</code>, int-M iterates
