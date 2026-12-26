@@ -1,0 +1,82 @@
+/* Figures on the int-M mathematics page. Colors come from the site's theme
+   variables so the charts follow light and dark mode. Kept in a file because
+   the site's Content-Security-Policy blocks inline style attributes. */
+
+.math-figure {
+  width: 100%;
+  height: auto;
+}
+
+.math-figure-narrow {
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+.fig-text {
+  font: 13px system-ui, sans-serif;
+  fill: var(--copy);
+}
+
+.fig-label {
+  font-weight: 600;
+}
+
+.fig-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.fig-threshold {
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.fig-threshold-label {
+  fill: var(--muted);
+}
+
+.fig-line {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.fig-escape { stroke: var(--ochre); }
+.fig-escape-dot { fill: var(--ochre); }
+.fig-escape-label { fill: var(--ochre); }
+
+.fig-repeat { stroke: var(--forest); }
+.fig-repeat-dot { fill: var(--forest); }
+.fig-repeat-label { fill: var(--forest); }
+
+.fig-path {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 1.2;
+}
+
+.fig-orbit-dot { fill: var(--forest); }
+
+.fig-cycle {
+  fill: none;
+  stroke: var(--ochre);
+  stroke-width: 2.5;
+}
+
+.fig-swatch {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 0.2em;
+  vertical-align: -0.05em;
+}
+
+.fig-swatch-p1 { background: rgb(39, 79, 67); }
+.fig-swatch-p2 { background: rgb(157, 93, 34); }
+.fig-swatch-p3 { background: rgb(70, 110, 170); }
+.fig-swatch-p4 { background: rgb(196, 150, 60); }
+.fig-swatch-p5 { background: rgb(140, 70, 120); }
+
+html[data-theme="dark"] .fig-swatch {
+  box-shadow: 0 0 0 1px var(--line);
+}
